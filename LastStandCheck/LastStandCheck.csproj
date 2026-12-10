@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline checks of Last Stand against the real install: every patch applied to the game's own DLLs, and the town rules over the modded world.
+       Built against the newest Meitou (Directory.Build.props); it runs against the game folder it was built for. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <MeitouGamePrivate>true</MeitouGamePrivate>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LastStand.csproj" />
+    <!-- The game folder it was built against: the checks run against that one (MEITOU_GAME_DIR overrides). -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GameDir</_Parameter1>
+      <_Parameter2>$(GameDir)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <Import Project="..\GameRefs.targets" />
+</Project>

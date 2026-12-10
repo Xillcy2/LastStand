@@ -1,0 +1,11 @@
+<Project>
+  <!-- The game's assemblies. Private is $(MeitouGamePrivate): false for the mod (the game supplies them), true for the tests and the check program,
+       which run without the game. -->
+  <ItemGroup>
+    <Reference Include="MeitouClient" HintPath="$(GameDir)\MeitouClient.dll" Private="$(MeitouGamePrivate)" />
+    <Reference Include="Meitou.Simulation" HintPath="$(GameDir)\Meitou.Simulation.dll" Private="$(MeitouGamePrivate)" />
+    <Reference Include="Meitou.Data" HintPath="$(GameDir)\Meitou.Data.dll" Private="$(MeitouGamePrivate)" />
+    <Reference Include="Meitou.Core" HintPath="$(GameDir)\Meitou.Core.dll" Private="$(MeitouGamePrivate)" />
+    <Reference Include="0Harmony" HintPath="$(GameDir)\0Harmony.dll" Private="$(MeitouGamePrivate)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Last Stand: a code mod for Meitou. One build, LastStand.dll, for the newest Meitou only (net11.0, GameDir in Directory.Build.props; since
+       3.1.0). The game supplies its DLLs.
+         dotnet build -c Release
+       The Release build also fills dist\LastStand\ with exactly what goes into Kenshi\mods\LastStand\. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>LastStand</AssemblyName>
+    <RootNamespace>LastStand</RootNamespace>
+    <Version>3.1.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="LastStand.Tests\**;LastStandCheck\**;_shots\**;tools\**;docs\**" />
+    <InternalsVisibleTo Include="LastStand.Tests" />
+    <InternalsVisibleTo Include="LastStandCheck" />
+  </ItemGroup>
+  <Import Project="$(MSBuildThisFileDirectory)GameRefs.targets" />
+
+  <!-- dist\LastStand\ = the installed mod folder, made fresh by every Release build. -->
+  <Target Name="MeitouDist" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <MeitouDistDir>$(MSBuildProjectDirectory)\dist\$(AssemblyName)\</MeitouDistDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <MeitouDistFile Include="$(TargetPath)" />
+      <MeitouDistFile Include="$(MSBuildProjectDirectory)\meitou.json;$(MSBuildProjectDirectory)\$(AssemblyName).mod;$(MSBuildProjectDirectory)\README.txt" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(MeitouDistFile.FullPath)')" Text="dist: %(MeitouDistFile.FullPath) is missing." />
+    <RemoveDir Directories="$(MeitouDistDir)" />
+    <Copy SourceFiles="@(MeitouDistFile)" DestinationFolder="$(MeitouDistDir)" />
+    <Message Importance="high" Text="$(MSBuildProjectName): mod folder ready in $(MeitouDistDir)" />
+  </Target>
+</Project>
